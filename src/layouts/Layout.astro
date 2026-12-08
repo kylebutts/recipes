@@ -5,12 +5,12 @@ import "../styles/global.css"
 interface Props {
 	title?: string
 	description?: string
-	index?: boolean
+	section?: "food" | "drinks"
 }
 const {
 	title = "Kyle Butts' Cookbook",
 	description = "Recipes to share with my friends.",
-	index = false,
+	section = "food",
 } = Astro.props
 const home = import.meta.env.BASE_URL
 const themes = ["magenta", "blue", "green", "purple", "yellow"]
@@ -55,11 +55,10 @@ const themes = ["magenta", "blue", "green", "purple", "yellow"]
 					Kyle's cookbook<span class="cursor">_</span>
 				</a>
 				<div class="header-actions">
-					<!-- {!index && (
-						<a class="header-link" href={home}>
-							[RECIPE INDEX]
-						</a>
-					)} -->
+					<nav class="header-actions" aria-label="Cookbook sections">
+						<a class="header-link" href={home} aria-current={section === "food" ? "true" : undefined}>[FOOD]</a>
+						<a class="header-link" href={`${home}drinks.html`} aria-current={section === "drinks" ? "true" : undefined}>[DRINKS]</a>
+					</nav>
 					<div
 						class="theme-picker no-print"
 						role="group"

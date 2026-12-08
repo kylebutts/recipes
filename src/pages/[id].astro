@@ -23,12 +23,13 @@ const sourceLabel =
 ---
 
 <Layout
+	section={data.category === "Drinks" ? "drinks" : "food"}
 	title={`${data.title} | Kyle's cookbook`}
 	description={data.description || `${data.title} from Kyle Butts' cookbook.`}
 >
 	<nav class="recipe-toolbar no-print" aria-label="Recipe tools">
-		<a class="button" href={import.meta.env.BASE_URL}>
-			&lt;-- BACK TO INDEX
+		<a class="button" href={data.category === "Drinks" ? `${import.meta.env.BASE_URL}drinks.html` : import.meta.env.BASE_URL}>
+			&lt;-- BACK TO {data.category === "Drinks" ? "DRINKS" : "INDEX"}
 		</a>
 		<div>
 			<button id="print">[PRINT RECIPE]</button>

@@ -1,0 +1,10 @@
+---
+import Layout from "../layouts/Layout.astro"
+import RecipeIndex from "../components/RecipeIndex.astro"
+import { getUniqueRecipes } from "../lib/recipes"
+const recipes = (await getUniqueRecipes()).filter(({ data }) => data.category === "Drinks")
+---
+
+<Layout section="drinks" title="Drinks | Kyle's cookbook" description="Cocktail recipes to share with my friends.">
+	<RecipeIndex recipes={recipes} drinks />
+</Layout>

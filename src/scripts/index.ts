@@ -16,7 +16,7 @@ function filter() {
 		if (matches) count++
 	}
 	document.querySelector("#result-count")!.textContent =
-		`${count} ${count === 1 ? "RECIPE" : "RECIPES"}`
+		`${count} ${count === 1 ? index.dataset.singular : index.dataset.plural}`
 	;(document.querySelector("#no-results") as HTMLElement).hidden = count > 0
 	tagButtons.forEach((button) =>
 		button.setAttribute(
